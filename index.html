@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="SGC91 — Multidisciplinary creator. Art, design, programming and innovation.">
+
+    <title>SGC91 | Creative Portfolio</title>
+
+    <style>
+        :root {
+            --background: #0d100e;
+            --surface: #151a17;
+            --accent: #b4ff39;
+            --text: #f1f5ef;
+            --muted: #a3afa5;
+            --border: #303b32;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--background);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: monospace;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--accent);
+            letter-spacing: 3px;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        button, .button {
+            display: inline-block;
+            padding: 12px 22px;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            background: transparent;
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover, .button:hover {
+            background: var(--accent);
+            color: var(--background);
+        }
+
+        section {
+            padding: 75px 7%;
+            max-width: 1400px;
+            margin: auto;
+            scroll-margin-top: 140px;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            background:
+                radial-gradient(
+                    ellipse at right,
+                    #b4ff3910,
+                    transparent 65%
+                );
+        }
+
+        .terminal {
+            font-family: monospace;
+            color: var(--accent);
+            letter-spacing: 2px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(65px, 15vw, 150px);
+            line-height: 1;
+            letter-spacing: -5px;
+            color: var(--accent);
+            font-family: monospace;
+            margin-bottom: 25px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 0.12em;
+            height: 0.75em;
+            background: var(--accent);
+            margin-left: 10px;
+            animation: blink 1.2s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .hero h2 {
+            font-size: clamp(25px, 5vw, 45px);
+            max-width: 850px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 18px;
+            margin: 20px 0 30px;
+            max-width: 650px;
+        }
+
+        .section-title {
+            font-size: 35px;
+            margin-bottom: 25px;
+        }
+
+        .section-title::before {
+            content: "// ";
+            color: var(--accent);
+            font-family: monospace;
+        }
+
+        .intro {
+            color: var(--muted);
+            max-width: 800px;
+            margin-bottom: 35px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .number {
+            color: var(--accent);
+            font-family: monospace;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin: 15px 0;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+            border-radius: 20px;
+            padding: 5px 12px;
+            margin: 15px 4px 0 0;
+        }
+
+        .support {
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: var(--surface);
+            padding: 50px 25px;
+        }
+
+        .support p {
+            max-width: 650px;
+            color: var(--muted);
+            margin: 20px auto;
+        }
+
+        .quote {
+            font-size: clamp(22px, 4vw, 38px);
+            text-align: center;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 35px 6%;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        body[data-lang="en"] [data-es],
+        body[data-lang="es"] [data-en] {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 12px 5%;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            section {
+                padding: 50px 6%;
+            }
+
+            .hero {
+                min-height: 65vh;
+            }
+
+            .card {
+                padding: 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body data-lang="en">
+
+<header>
+
+    <a class="logo" href="#home">SGC91</a>
+
+    <nav>
+        <a href="#about">
+            <span data-en>About</span>
+            <span data-es>Sobre mí</span>
+        </a>
+
+        <a href="#projects">
+            <span data-en>Projects</span>
+            <span data-es>Proyectos</span>
+        </a>
+
+        <a href="#support">
+            <span data-en>Support</span>
+            <span data-es>Apoyo</span>
+        </a>
+
+        <button id="languageButton" onclick="toggleLanguage()">
+            ES
+        </button>
+    </nav>
+
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="terminal">
+        &gt; IMAGINE. LEARN. CREATE.
+    </div>
+
+    <h1>SGC91<span class="cursor" aria-hidden="true"></span></h1>
+
+    <h2 data-en>
+        Creativity has no single medium.
+    </h2>
+
+    <h2 data-es>
+        La creatividad no tiene un solo medio.
+    </h2>
+
+    <p data-en>
+        Exploring the intersection of art, design,
+        programming, education and technology.
+        Turning curiosity into knowledge and ideas
+        into reality.
+    </p>
+
+    <p data-es>
+        Explorando la conexión entre el arte,
+        el diseño, la programación, la educación
+        y la tecnología. Transformando la curiosidad
+        en conocimiento y las ideas en realidad.
+    </p>
+
+    <a href="#projects" class="button">
+        <span data-en>Explore my work</span>
+        <span data-es>Explora mi trabajo</span>
+    </a>
+
+</section>
+
+<section id="about">
+
+    <h2 class="section-title">
+        <span data-en>About me</span>
+        <span data-es>Sobre mí</span>
+    </h2>
+
+    <div class="intro" data-en>
+        <p>
+            I'm SGC91, a multidisciplinary creator
+            from Puerto Rico with a passion for
+            creativity, technology and continuous learning.
+        </p>
+
+        <br>
+
+        <p>
+            My interests range from traditional and
+            digital art to software development,
+            creative fabrication, design and education.
+            I enjoy understanding how things work,
+            exploring new possibilities and creating
+            meaningful projects.
+        </p>
+
+        <br>
+
+        <p>
+            I believe knowledge should be shared,
+            creativity should be explored and learning
+            should never stop.
+        </p>
+    </div>
+
+    <div class="intro" data-es>
+        <p>
+            Soy SGC91, una creadora multidisciplinaria
+            de Puerto Rico apasionada por la creatividad,
+            la tecnología y el aprendizaje continuo.
+        </p>
+
+        <br>
+
+        <p>
+            Mis intereses abarcan desde el arte
+            tradicional y digital hasta el desarrollo
+            de software, la fabricación creativa,
+            el diseño y la educación. Disfruto comprender
+            cómo funcionan las cosas, explorar nuevas
+            posibilidades y crear proyectos significativos.
+        </p>
+
+        <br>
+
+        <p>
+            Creo que el conocimiento debe compartirse,
+            la creatividad debe explorarse y el
+            aprendizaje nunca debe detenerse.
+        </p>
+    </div>
+
+</section>
+
+<section id="projects">
+
+    <h2 class="section-title">
+        <span data-en>Creative universe</span>
+        <span data-es>Universo creativo</span>
+    </h2>
+
+    <p class="intro" data-en>
+        Different disciplines. One creative identity.
+        Explore my interests and projects in development.
+    </p>
+
+    <p class="intro" data-es>
+        Diferentes disciplinas. Una identidad creativa.
+        Explora mis intereses y proyectos en desarrollo.
+    </p>
+
+    <div class="grid">
+
+        <article class="card">
+
+            <span class="number">01 / ART</span>
+
+            <h3>SGCArtGal</h3>
+
+            <p data-en>
+                Digital illustrations, traditional
+                paintings, artistic experimentation
+                and original visual creations.
+            </p>
+
+            <p data-es>
+                Ilustraciones digitales, pintura
+                tradicional, experimentación artística
+                y creaciones visuales originales.
+            </p>
+
+            <span class="tag">Procreate</span>
+            <span class="tag">Illustration</span>
+            <span class="tag">Painting</span>
+
+        </article>
+
+        <article class="card">
+
+            <span class="number">02 / EDUCATION</span>
+
+            <h3>ARS MAGNA</h3>
+
+            <p data-en>
+                Educational art resources, printable
+                workbooks and creative learning materials.
+                A project dedicated to making art
+                education more accessible.
+            </p>
+
+            <p data-es>
+                Recursos educativos de arte, cuadernos
+                imprimibles y materiales de aprendizaje
+                creativo. Un proyecto dedicado a hacer
+                más accesible la educación artística.
+            </p>
+
+            <span class="tag">Art Education</span>
+            <span class="tag">Printables</span>
+
+        </article>
+
+        <article class="card">
+
+            <span class="number">03 / CODE</span>
+
+            <h3>0x00</h3>
+
+            <p data-en>
+                A software engineering education project
+                focused on understanding programming,
+                problem-solving and technology from
+                the fundamentals.
+            </p>
+
+            <p data-es>
+                Un proyecto educativo de ingeniería
+                de software enfocado en comprender
+                la programación, la resolución de
+                problemas y la tecnología desde
+                sus fundamentos.
+            </p>
+
+            <span class="tag">Programming</span>
+            <span class="tag">Education</span>
+            <span class="tag">Linux</span>
+
+        </article>
+
+        <article class="card">
+
+            <span class="number">04 / FABRICATION</span>
+
+            <h3 data-en>Design & Fabrication</h3>
+            <h3 data-es>Diseño y fabricación</h3>
+
+            <p data-en>
+                Exploring the connection between
+                digital design and physical objects
+                through laser engraving, 3D printing
+                and creative manufacturing.
+            </p>
+
+            <p data-es>
+                Explorando la conexión entre el diseño
+                digital y los objetos físicos mediante
+                el grabado láser, la impresión 3D
+                y la fabricación creativa.
+            </p>
+
+            <span class="tag">Laser</span>
+            <span class="tag">3D Printing</span>
+            <span class="tag">SVG</span>
+
+        </article>
+
+        <article class="card">
+
+            <span class="number">05 / TECHNOLOGY</span>
+
+            <h3 data-en>Digital Laboratory</h3>
+            <h3 data-es>Laboratorio digital</h3>
+
+            <p data-en>
+                Software experiments, interactive
+                experiences, automation, digital tools
+                and explorations in AR and VR.
+            </p>
+
+            <p data-es>
+                Experimentos de software, experiencias
+                interactivas, automatización, herramientas
+                digitales y exploraciones en AR y VR.
+            </p>
+
+            <span class="tag">Unity</span>
+            <span class="tag">Python</span>
+            <span class="tag">C#</span>
+
+        </article>
+
+        <article class="card">
+
+            <span class="number">06 / MAKER</span>
+
+            <h3 data-en>Creative Workshop</h3>
+            <h3 data-es>Taller creativo</h3>
+
+            <p data-en>
+                Handmade creations, practical designs,
+                organization systems, DIY projects
+                and experiments with different materials.
+            </p>
+
+            <p data-es>
+                Creaciones hechas a mano, diseños
+                prácticos, sistemas de organización,
+                proyectos DIY y experimentación
+                con diferentes materiales.
+            </p>
+
+            <span class="tag">DIY</span>
+            <span class="tag">Crafts</span>
+            <span class="tag">Design</span>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section>
+
+    <div class="quote" data-en>
+        "Don't limit creativity to a single discipline."
+    </div>
+
+    <div class="quote" data-es>
+        "No limites la creatividad a una sola disciplina."
+    </div>
+
+</section>
+
+<section id="support">
+
+    <div class="support">
+
+        <div class="terminal">FUEL THE NEXT IDEA</div>
+
+        <h2 data-en>Support my creative journey</h2>
+        <h2 data-es>Apoya mi trayectoria creativa</h2>
+
+        <p data-en>
+            Your support helps me dedicate more time
+            to creating, learning, developing projects
+            and sharing useful resources with others.
+            Every coffee fuels another idea.
+        </p>
+
+        <p data-es>
+            Tu apoyo me ayuda a dedicar más tiempo
+            a crear, aprender, desarrollar proyectos
+            y compartir recursos útiles con otras personas.
+            Cada café impulsa una nueva idea.
+        </p>
+
+        <!-- Buy Me a Coffee link goes here -->
+
+        <p data-en>Support options coming soon.</p>
+        <p data-es>Opciones de apoyo próximamente.</p>
+
+        <a class="button"
+           href="https://github.com/gomez7373"
+           target="_blank"
+           rel="noopener noreferrer">
+            GitHub
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <p>
+        SGC91 &copy; <span id="year"></span>
+    </p>
+
+    <p>Art. Design. Code. Innovation.</p>
+
+    <p>Made in Puerto Rico.</p>
+
+</footer>
+
+<script>
+    function toggleLanguage() {
+        const current = document.body.dataset.lang;
+        const next = current === "en" ? "es" : "en";
+
+        document.body.dataset.lang = next;
+        document.documentElement.lang = next;
+
+        document.getElementById("languageButton")
+            .textContent = next === "en" ? "ES" : "EN";
+    }
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>
